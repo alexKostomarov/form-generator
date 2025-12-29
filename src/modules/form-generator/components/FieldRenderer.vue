@@ -46,8 +46,6 @@ const slotContext = computed(() => ({
   errorState: props.fieldController.errorState,
   schema: props.fieldController.schema,
   props: props.fieldController.props,
-  name: props.fieldController.schema.name,
-  label: props.fieldController.schema.label,
   onInput: (val: any) => { value.value = val },
   onBlur: () => props.fieldController.validate()
 }));

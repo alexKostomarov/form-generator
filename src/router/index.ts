@@ -4,23 +4,23 @@ const router = createRouter({
     history: createWebHistory(),
     routes: [
         {
-            path: '/profile',
+            path: '/form-generator/profile',
             name: 'profile',
             component: () => import('../components/Profile.vue')
         },
         {
-            path: '/profile-custom',
+            path: '/form-generator/profile-custom',
             name: 'profile-custom',
             component: () => import('../components/ProfileCustom.vue'),
         },
         {
-            path: '/settings',
+            path: '/form-generator/settings',
             name: 'settings',
             component: () => import('../components/Settings.vue')
         },
         {
             path: '/',
-            redirect: '/profile'
+            redirect: '/form-generator/profile'
         }
     ]
 });

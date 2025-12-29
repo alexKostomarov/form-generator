@@ -18,11 +18,12 @@
       />
     </template>
 
-    <template #checkbox="{ value, name, label, onInput, onBlur, errorState }">
+    <template #checkbox="{ value, schema, onInput, onBlur, errorState}">
       <app-checkbox
-          :model-value="value"
-          :label="label"
-          :name="name"
+          ::model-value="value"
+          :input-type="schema.inputType"
+          :label="schema.label"
+          :name="schema.name"
           :error-state="errorState"
           @update:model-value="onInput"
           @blur="onBlur"
@@ -33,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-import {reactive} from 'vue';
+import { computed } from 'vue';
 import FormGenerator from '@/modules/form-generator/components/FormGenerator.vue';
 import { profileSchema } from '@/mocks/schemas.ts';
 import AppInput from "@/components/fields/AppInput.vue";
@@ -43,10 +44,11 @@ import AppCheckbox from "@/components/fields/AppCheckbox.vue";
 
 const store = useStore<RootState>();
 
-const localUserData = reactive({ ...store.state.profile });
+// Упрощение: используем computed вместо reactive копии
+const localUserData = computed(() => store.state.profile);
 
 const handleSave = (data: any) => {
-  store.dispatch('saveProfile', { ...data });
+  store.dispatch('saveProfile', data);
 };
 
 </script>

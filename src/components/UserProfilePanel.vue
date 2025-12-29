@@ -45,18 +45,21 @@
 </template>
 
 <script setup lang="ts">
-import {computed, ref} from 'vue';
+import { computed, ref } from 'vue';
 import { useStore } from 'vuex';
+import { useClickOutside } from '@/composables/useClickOutside';
 
 const store = useStore();
-const profile = computed(() => {  return  {...store.state.profile } });
-
+const profile = computed(() => store.state.profile);
 
 const isOpen = ref(false);
+const widgetRef = ref<HTMLElement | null>(null);
 
-const initials = computed(() => {
-  return profile.value.firstName ? profile.value.firstName.charAt(0).toUpperCase() : 'U';
+const initials = computed(() => 
+  profile.value.firstName?.[0]?.toUpperCase() ?? 'U'
+);
+
+useClickOutside(widgetRef, () => {
+  isOpen.value = false;
 });
-
-
 </script>

@@ -7,7 +7,7 @@
 
       <div class="ml-10 flex items-center gap-6">
         <router-link
-            to="/profile"
+            to="/form-generator/profile"
             class="text-sm font-medium text-text-base/70 transition-colors hover:text-primary"
             active-class="!text-primary !font-semibold"
         >
@@ -15,7 +15,7 @@
         </router-link>
 
         <router-link
-            to="/profile-custom"
+            to="/form-generator/profile-custom"
             class="text-sm font-medium text-text-base/70 transition-colors hover:text-primary"
             active-class="!text-primary !font-semibold"
         >
@@ -23,7 +23,7 @@
         </router-link>
 
         <router-link
-            to="/settings"
+            to="/form-generator/settings"
             class="text-sm font-medium text-text-base/70 transition-colors hover:text-primary"
             active-class="!text-primary !font-semibold"
         >
