@@ -1,0 +1,174 @@
+.form-generator {
+    /* переменные из Tailwind темы */
+    --fg-color-bg: var(--color-fg-bg);
+    --fg-color-text: var(--color-fg-text);
+    --fg-color-accent: var(--color-fg-accent);
+    --fg-color-accent-hover: var(--color-fg-accent-hover);
+    --fg-color-muted: var(--color-fg-muted);
+    --fg-color-border: var(--color-fg-border);
+    --fg-color-border-focus: var(--color-fg-border-focus);
+    --fg-color-error: var(--color-fg-error);
+    --fg-color-bg-input: var(--color-fg-bg-input);
+
+    /* --- Typography & Spacing --- */
+    --fg-font-family: inherit;
+    --fg-font-size-base: 1rem;
+    --fg-font-size-sm: 0.875rem;
+    --fg-radius: 6px;
+    --fg-spacing-y: 0.5rem;
+    --fg-input-height: 42px;
+    --fg-input-padding: 0 12px;
+
+    /* --- Transitions --- */
+    --fg-transition: all 0.2s ease-in-out;
+}
+
+@layer components {
+    /* Контейнер поля */
+    .fg-field-group {
+        display: flex;
+        flex-direction: column;
+        gap: var(--fg-spacing-y);
+        margin-bottom: 1.5rem;
+        font-family: var(--fg-font-family), serif;
+    }
+
+    /* Лейбл */
+    .fg-label {
+        font-size: var(--fg-font-size-sm);
+        font-weight: 600;
+        color: var(--fg-color-text);
+        letter-spacing: 0.02em;
+    }
+
+    /* Базовый стиль инпутов и селектов */
+    .fg-input,
+    .fg-select,
+    .fg-fallback-container {
+        appearance: none; /* Убираем нативные стили браузера */
+        height: var(--fg-input-height);
+        padding: var(--fg-input-padding);
+        background-color: var(--fg-color-bg-input);
+        border: 1px solid var(--fg-color-border);
+        border-radius: var(--fg-radius);
+        color: var(--fg-color-text);
+        font-size: var(--fg-font-size-base);
+        width: 100%;
+        transition: var(--fg-transition);
+    }
+
+    /* --- чекбокс --- */
+    .fg-field-checkbox {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .fg-checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: var(--fg-spacing-y, 8px);
+        cursor: pointer;
+    }
+
+    .fg-checkbox {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        accent-color: var(--fg-color-accent);
+
+    }
+
+    /* --- Textarea --- */
+    .fg-textarea {
+        height: auto;
+        min-height: 80px;
+        resize: vertical;
+    }
+
+    /* интерактивност */
+    .fg-input:hover,
+    .fg-select:hover {
+        border-color: var(--fg-color-accent);
+    }
+
+    .fg-input:focus,
+    .fg-select:focus {
+        outline: none;
+        border-color: var(--fg-color-border-focus);
+        box-shadow: 0 0 0 1px var(--fg-color-border-focus);
+        background-color: var(--fg-color-bg);
+    }
+
+    /* ошибки */
+    .fg-field-group.has-error .fg-input,
+    .fg-field-group.has-error .fg-select {
+        border-color: var(--fg-color-error);
+        color: var(--fg-color-error);
+    }
+
+    .fg-error-message {
+        font-size: 0.75rem;
+        color: var(--fg-color-error);
+        margin-top: 4px;
+    }
+
+    /* Кнопки */
+    .form-actions {
+        display: flex;
+        justify-content: center;
+        gap: var(--spacing-field, 1rem);
+        margin-top: 2rem;
+        width: 100%;
+
+
+        flex-direction: column;
+
+        @media (min-width: 640px) {
+            flex-direction: row;
+            width: auto;
+        }
+
+        & button {
+            width: 100%;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: var(--fg-transition, all 0.2s);
+
+            @media (min-width: 640px) {
+                width: auto;
+                min-width: 120px;
+            }
+        }
+
+        /* Стили для кнопок, */
+
+        & button {
+            background-color: transparent;
+            border: 1px solid var(--fg-color-border, #ccc);
+            color: var(--fg-color-text, #333);
+            border-radius: var(--fg-radius, 6px);
+
+            &:hover {
+                background-color: var(--fg-color-bg-input, #f5f5f5);
+            }
+        }
+
+    }
+
+
+    /* форма */
+    .fg-grid-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--spacing-field, 1rem);
+        width: 100%;
+
+        @media (min-width: 1024px) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .fg-field-full {
+            grid-column: 1 / -1;
+        }
+    }
+}
