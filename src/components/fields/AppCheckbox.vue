@@ -9,8 +9,8 @@
       />
 
       <div
-          class="h-5 w-5 rounded-md border-[1.5px] border-border bg-transparent transition-all
-             peer-checked:bg-[#d1b89a] peer-checked:border-[#d1b89a]
+          class="h-5 w-5 rounded-md border-[1.5px] border-fg-accent bg-transparent transition-all
+             peer-checked:bg-fg-accent peer-checked:border-fg-border
              peer-hover:ring-4 peer-hover:ring-[#d1b89a]/20"
       >
         <div class="flex h-full w-full items-center justify-center pointer-events-none">

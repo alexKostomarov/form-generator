@@ -21,6 +21,8 @@
 
     /* --- Transitions --- */
     --fg-transition: all 0.2s ease-in-out;
+
+    .fg-height{height: var(--fg-input-height);}
 }
 
 @layer components {
@@ -40,6 +42,7 @@
         color: var(--fg-color-text);
         letter-spacing: 0.02em;
     }
+
 
     /* Базовый стиль инпутов и селектов */
     .fg-input,
